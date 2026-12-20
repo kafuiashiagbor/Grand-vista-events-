@@ -31,7 +31,7 @@ export default async function SpacesPage() {
                 <input name="notes" defaultValue={s.notes ?? ""} className={inputClass} />
               </Field>
               <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                <input type="checkbox" name="is_active" defaultChecked={s.is_active} className="h-4 w-4 accent-amber-700" />
+                <input type="checkbox" name="is_active" defaultChecked={s.is_active} className="h-4 w-4 accent-gold" />
                 Can be booked
               </label>
             </ActionForm>

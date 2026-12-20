@@ -35,7 +35,7 @@ export default async function ClientPage({ params }: PageProps<"/clients/[id]">)
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-3">
           <Card title={`Bookings (${bookings?.length ?? 0})`}>
-            <p className="mb-3 text-sm text-stone-600">
+            <p className="mb-3 text-sm text-neutral-300">
               Booked value {formatMoney(totalValue)} · paid {formatMoney(totalPaid)}
             </p>
             {!bookings?.length ? (
@@ -45,7 +45,7 @@ export default async function ClientPage({ params }: PageProps<"/clients/[id]">)
                 {bookings.map((b) => (
                   <tr key={b.id}>
                     <Td>
-                      <Link className="font-medium text-amber-800 hover:underline" href={`/bookings/${b.id}`}>
+                      <Link className="font-medium text-gold hover:underline" href={`/bookings/${b.id}`}>
                         {bookingRef(b.booking_no)}
                       </Link>
                     </Td>

@@ -45,7 +45,7 @@ export default async function VendorPage({ params }: PageProps<"/vendors/[id]">)
                 {events.map((r) => (
                   <tr key={r.bookings.id}>
                     <Td>
-                      <Link className="font-medium text-amber-800 hover:underline" href={`/bookings/${r.bookings.id}`}>
+                      <Link className="font-medium text-gold hover:underline" href={`/bookings/${r.bookings.id}`}>
                         {bookingRef(r.bookings.booking_no)}
                       </Link>
                     </Td>

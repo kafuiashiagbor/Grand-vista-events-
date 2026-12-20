@@ -51,19 +51,19 @@ export default async function Dashboard() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Next events" action={<Link href="/bookings" className="text-sm text-amber-800 hover:underline">All bookings</Link>}>
+        <Card title="Next events" action={<Link href="/bookings" className="text-sm text-gold hover:underline">All bookings</Link>}>
           {!upcoming.data?.length ? (
             <Empty>No upcoming events.</Empty>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-line">
               {upcoming.data.map((b) => (
                 <li key={b.id} className="py-2">
                   <Link href={`/bookings/${b.id}`} className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-medium text-stone-900">
+                      <p className="text-sm font-medium text-white">
                         {b.title ?? b.event_type} · {b.client_name}
                       </p>
-                      <p className="text-xs text-stone-500">
+                      <p className="text-xs text-neutral-400">
                         {formatDateTime(b.starts_at)} · {b.space_names || "no space"}
                       </p>
                     </div>
@@ -79,15 +79,15 @@ export default async function Dashboard() {
           {!owing.data?.length ? (
             <Empty>Everyone has paid in full.</Empty>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-line">
               {owing.data.map((b) => (
                 <li key={b.id} className="py-2">
                   <Link href={`/bookings/${b.id}`} className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-medium text-stone-900">
+                      <p className="text-sm font-medium text-white">
                         {bookingRef(b.booking_no)} · {b.client_name}
                       </p>
-                      <p className="text-xs text-stone-500">
+                      <p className="text-xs text-neutral-400">
                         {formatDateTime(b.starts_at)} · owes {formatMoney(b.balance_due)}
                       </p>
                     </div>
@@ -99,14 +99,14 @@ export default async function Dashboard() {
           )}
         </Card>
 
-        <Card title="Open incidents" action={<Link href="/incidents/new" className="text-sm text-amber-800 hover:underline">Report one</Link>}>
+        <Card title="Open incidents" action={<Link href="/incidents/new" className="text-sm text-gold hover:underline">Report one</Link>}>
           {!incidents.data?.length ? (
             <Empty>No open incidents.</Empty>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-line">
               {incidents.data.map((i) => (
                 <li key={i.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                  <Link href={`/incidents/${i.id}`} className="text-amber-800 hover:underline">
+                  <Link href={`/incidents/${i.id}`} className="text-gold hover:underline">
                     {i.title}
                   </Link>
                   <StatusBadge value={i.type} />

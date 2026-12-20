@@ -42,7 +42,7 @@ export default async function IncidentPage({ params }: PageProps<"/incidents/[id
         <div className="space-y-6">
           {incident.booking_id && (
             <Card title="Booking">
-              <Link href={`/bookings/${incident.booking_id}`} className="text-sm text-amber-800 hover:underline">
+              <Link href={`/bookings/${incident.booking_id}`} className="text-sm text-gold hover:underline">
                 Open the linked booking
               </Link>
             </Card>
@@ -57,7 +57,7 @@ export default async function IncidentPage({ params }: PageProps<"/incidents/[id
             </Card>
           ) : (
             <Card title="Resolved">
-              <p className="mb-1 text-xs text-stone-500">{formatDateTime(incident.resolved_at)}</p>
+              <p className="mb-1 text-xs text-neutral-400">{formatDateTime(incident.resolved_at)}</p>
               <p className="mb-4 whitespace-pre-wrap text-sm">{incident.resolution}</p>
               <ActionForm action={reopenIncidentAction.bind(null, incident.id)} submitLabel="Reopen" danger />
             </Card>

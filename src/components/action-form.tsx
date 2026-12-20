@@ -49,11 +49,11 @@ export function ActionForm({
     >
       {children}
       {state?.error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded-sm bg-red-500/10 px-3 py-2 text-sm text-red-400">
           {state.error}
         </p>
       )}
-      {state?.ok && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{state.ok}</p>}
+      {state?.ok && <p className="rounded-sm bg-emerald-500/10 px-3 py-2 text-sm text-emerald-400">{state.ok}</p>}
       <SubmitButton label={submitLabel} danger={danger} pending={pending} />
     </form>
   );
@@ -61,13 +61,13 @@ export function ActionForm({
 
 function SubmitButton({ label, danger, pending }: { label: string; danger: boolean; pending: boolean }) {
   const cls = danger
-    ? "border border-red-300 bg-white text-red-700 hover:bg-red-50"
-    : "bg-amber-700 text-white hover:bg-amber-800";
+    ? "border border-red-500/50 bg-panel text-red-400 hover:bg-red-500/10"
+    : "bg-gold text-black hover:bg-gold-bright";
   return (
     <button
       type="submit"
       disabled={pending}
-      className={`inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-60 ${cls}`}
+      className={`inline-flex items-center rounded-sm px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors disabled:opacity-60 ${cls}`}
     >
       {pending ? "Saving…" : label}
     </button>

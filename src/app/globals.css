@@ -1,9 +1,41 @@
 @import "tailwindcss";
 
+/* Colours and fonts taken from grandvistaeventsgh.com so the admin feels
+   like the same brand: near-black backgrounds, gold accents, Cormorant
+   Garamond for headings and Jost for everything else. */
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-ink: #0a0a0a;
+  --color-rich: #111111;
+  --color-panel: #161616;
+  --color-line: #262626;
+  --color-line-strong: #3d3d3d;
+  --color-gold: #f0a500;
+  --color-gold-bright: #f5bc3a;
+  --color-gold-deep: #b8860b;
+  --color-gold-pale: #fad87a;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
+}
+
+/* Native date/time picker icons are dark by default; make them visible. */
+input::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) saturate(4) hue-rotate(5deg);
+}
+
+select option {
+  background: #111111;
+}
+
+/* Cormorant uses old-style figures by default; keep numbers easy to read. */
+.font-display {
+  font-variant-numeric: lining-nums;
 }

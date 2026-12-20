@@ -41,20 +41,20 @@ export default async function IncidentsPage({ searchParams }: PageProps<"/incide
             <option value="open">Open</option>
             <option value="resolved">Resolved</option>
           </select>
-          <button className="rounded-lg border border-stone-300 px-3 text-sm">Filter</button>
+          <button className="rounded-sm border border-gold/60 px-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold hover:bg-gold/10">Filter</button>
         </form>
         {data.length === 0 ? (
           <Empty>No incidents recorded.</Empty>
         ) : (
           <Table head={["When", "Type", "Summary", "Booking", "Cost", "Status"]}>
             {data.map((i) => (
-              <tr key={i.id} className="hover:bg-stone-50">
+              <tr key={i.id} className="hover:bg-white/5">
                 <Td>{formatDateTime(i.occurred_at)}</Td>
                 <Td>
                   <StatusBadge value={i.type} />
                 </Td>
                 <Td>
-                  <Link href={`/incidents/${i.id}`} className="font-medium text-amber-800 hover:underline">
+                  <Link href={`/incidents/${i.id}`} className="font-medium text-gold hover:underline">
                     {i.title}
                   </Link>
                 </Td>
