@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Earthy palette taken from photos of the venue: sand-coloured walls,
+   warm wood, the terracotta rug and roof, the ochre facade and the lawn. */
+@theme inline {
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-sand: #f5efe4;      /* page background */
+  --color-sand-deep: #ece3d3; /* hover, wells */
+  --color-panel: #fffcf6;     /* cards */
+  --color-line: #e6dac6;
+  --color-line-strong: #d3c2a6;
+
+  --color-bark: #3a2a1d;      /* main text: dark wood */
+  --color-bark-2: #4d3a2a;
+  --color-bark-3: #6b5442;
+  --color-dust: #8a7562;      /* secondary text */
+  --color-dust-2: #a08b77;
+
+  --color-clay: #b4593a;      /* terracotta: buttons and links */
+  --color-clay-dark: #94472c;
+  --color-ochre: #d9a04a;     /* facade */
+  --color-moss: #5b7d3a;      /* lawn */
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Cormorant uses old-style figures by default; keep numbers easy to read. */
+.font-display {
+  font-variant-numeric: lining-nums;
+}
