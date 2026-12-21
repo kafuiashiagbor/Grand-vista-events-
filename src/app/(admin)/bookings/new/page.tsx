@@ -8,7 +8,7 @@ import { createBookingAction } from "../actions";
 export const metadata: Metadata = { title: "New booking" };
 
 export default async function NewBookingPage({ searchParams }: PageProps<"/bookings/new">) {
-  const { client } = await searchParams;
+  const { client, space } = await searchParams;
   const { supabase } = await requireAdmin();
   const data = await loadBookingFormData(supabase);
   return (
@@ -19,6 +19,7 @@ export default async function NewBookingPage({ searchParams }: PageProps<"/booki
           action={createBookingAction}
           {...data}
           defaultClientId={typeof client === "string" ? client : undefined}
+          selectedSpaceIds={typeof space === "string" ? [space] : []}
           submitLabel="Create booking"
         />
       </Card>

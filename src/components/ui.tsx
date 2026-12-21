@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { labelize } from "@/lib/format";
 
 export const inputClass =
-  "w-full rounded-sm border border-line-strong bg-rich px-3 py-2 text-sm text-white placeholder:text-neutral-500 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20";
+  "w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-bark placeholder:text-dust focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/20";
 
 export function PageHeader({
   title,
@@ -15,10 +15,10 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="font-display text-3xl font-medium text-white sm:text-4xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-neutral-400">{subtitle}</p>}
+        <h1 className="font-display text-3xl font-medium text-bark sm:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-dust">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -36,10 +36,10 @@ export function ButtonLink({
 }) {
   const cls =
     variant === "primary"
-      ? "bg-gold text-black hover:bg-gold-bright"
-      : "border border-gold/60 text-gold hover:bg-gold/10";
+      ? "bg-clay text-white hover:bg-clay-dark"
+      : "border border-line-strong bg-panel text-bark-2 hover:bg-sand-deep";
   return (
-    <Link href={href} className={`inline-flex items-center rounded-sm px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${cls}`}>
+    <Link href={href} className={`inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium shadow-sm transition-colors ${cls}`}>
       {children}
     </Link>
   );
@@ -47,10 +47,10 @@ export function ButtonLink({
 
 export function Card({ title, children, action }: { title?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <section className="rounded-sm border border-line bg-panel p-4 sm:p-6">
+    <section className="rounded-2xl border border-line bg-panel p-5 shadow-[0_1px_2px_rgba(58,42,29,0.06)] sm:p-6">
       {(title || action) && (
         <div className="mb-3 flex items-center justify-between gap-2">
-          {title && <h2 className="font-display text-xl font-medium text-white">{title}</h2>}
+          {title && <h2 className="font-display text-xl font-medium text-bark">{title}</h2>}
           {action}
         </div>
       )}
@@ -72,19 +72,19 @@ export function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-[0.12em] text-neutral-400">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-bark-2">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-neutral-400">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-dust">{hint}</span>}
     </label>
   );
 }
 
 const tones: Record<string, string> = {
-  green: "bg-emerald-500/10 text-emerald-400 ring-emerald-400/30",
-  amber: "bg-gold/10 text-gold ring-gold/30",
-  red: "bg-red-500/10 text-red-400 ring-red-400/30",
-  blue: "bg-sky-500/10 text-sky-400 ring-sky-400/30",
-  gray: "bg-white/10 text-neutral-300 ring-white/15",
+  green: "bg-emerald-50 text-emerald-700 ring-emerald-600/25",
+  amber: "bg-amber-50 text-amber-800 ring-amber-600/25",
+  red: "bg-red-50 text-red-700 ring-red-600/25",
+  blue: "bg-sky-50 text-sky-700 ring-sky-600/25",
+  gray: "bg-sand-deep text-bark-3 ring-bark/10",
 };
 
 export function Badge({ children, tone = "gray" }: { children: ReactNode; tone?: keyof typeof tones }) {
@@ -116,7 +116,7 @@ export function StatusBadge({ value }: { value: string }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-sm border border-dashed border-line-strong p-6 text-center text-sm text-neutral-400">{children}</p>;
+  return <p className="rounded-xl border border-dashed border-line-strong p-6 text-center text-sm text-dust">{children}</p>;
 }
 
 export function Table({ head, children }: { head: string[]; children: ReactNode }) {
@@ -126,7 +126,7 @@ export function Table({ head, children }: { head: string[]; children: ReactNode 
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} className="whitespace-nowrap px-4 py-2 text-left text-[11px] font-medium uppercase tracking-[0.15em] text-neutral-500">
+              <th key={h} className="whitespace-nowrap px-4 py-2 text-left text-xs font-medium text-dust">
                 {h}
               </th>
             ))}
@@ -139,15 +139,15 @@ export function Table({ head, children }: { head: string[]; children: ReactNode 
 }
 
 export function Td({ children, className = "" }: { children?: ReactNode; className?: string }) {
-  return <td className={`whitespace-nowrap px-4 py-2 text-neutral-200 ${className}`}>{children}</td>;
+  return <td className={`whitespace-nowrap px-4 py-2.5 text-bark-2 ${className}`}>{children}</td>;
 }
 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="rounded-sm border border-line bg-panel p-4">
-      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold">{label}</p>
-      <p className="mt-1 font-display text-2xl font-semibold text-white sm:text-3xl">{value}</p>
-      {hint && <p className="mt-1 text-xs text-neutral-400">{hint}</p>}
+    <div className="rounded-2xl border border-line bg-panel p-4 shadow-[0_1px_2px_rgba(58,42,29,0.06)]">
+      <p className="text-sm text-dust">{label}</p>
+      <p className="mt-1 font-display text-2xl font-semibold text-bark sm:text-3xl">{value}</p>
+      {hint && <p className="mt-1 text-xs text-dust">{hint}</p>}
     </div>
   );
 }
@@ -157,8 +157,8 @@ export function DetailList({ items }: { items: [string, ReactNode][] }) {
     <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
       {items.map(([k, v]) => (
         <div key={k}>
-          <dt className="text-[11px] font-medium uppercase tracking-[0.15em] text-neutral-500">{k}</dt>
-          <dd className="mt-0.5 text-sm text-white">{v ?? "—"}</dd>
+          <dt className="text-xs text-dust">{k}</dt>
+          <dd className="mt-0.5 text-sm text-bark">{v ?? "—"}</dd>
         </div>
       ))}
     </dl>

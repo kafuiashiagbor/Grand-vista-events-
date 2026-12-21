@@ -30,7 +30,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
   const tab = (v: string, label: string) => (
     <Link
       href={`/bookings?view=${v}${status ? `&status=${status}` : ""}`}
-      className={`rounded-sm px-3 py-1.5 text-sm ${view === v ? "bg-gold/10 font-medium text-gold" : "text-neutral-300 hover:bg-white/10"}`}
+      className={`rounded-xl px-3 py-1.5 text-sm ${view === v ? "bg-clay/10 font-medium text-clay" : "text-bark-3 hover:bg-sand-deep"}`}
     >
       {label}
     </Link>
@@ -54,7 +54,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
               <option value="cancelled">Cancelled</option>
             </select>
             <input name="q" defaultValue={q} placeholder="Search client or event" className={`${inputClass} sm:w-56`} />
-            <button className="rounded-sm border border-gold/60 px-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold hover:bg-gold/10">Go</button>
+            <button className="rounded-full border border-line-strong bg-panel px-4 text-sm font-medium text-bark-2 hover:bg-sand-deep">Go</button>
           </form>
         </div>
         {data.length === 0 ? (
@@ -62,9 +62,9 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
         ) : (
           <Table head={["Ref", "When", "Client", "Event", "Spaces", "Price", "Payment", "Status"]}>
             {data.map((b) => (
-              <tr key={b.id} className="hover:bg-white/5">
+              <tr key={b.id} className="hover:bg-sand-deep/60">
                 <Td>
-                  <Link href={`/bookings/${b.id}`} className="font-medium text-gold hover:underline">
+                  <Link href={`/bookings/${b.id}`} className="font-medium text-clay hover:underline">
                     {bookingRef(b.booking_no)}
                   </Link>
                 </Td>

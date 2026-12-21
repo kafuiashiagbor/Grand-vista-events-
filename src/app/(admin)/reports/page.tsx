@@ -76,7 +76,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
             </ButtonLink>
             <a
               href={`/reports/export?month=${month}`}
-              className="inline-flex items-center rounded-sm bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-black hover:bg-gold-bright"
+              className="inline-flex items-center rounded-full bg-clay px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-clay-dark"
             >
               Download CSV
             </a>
@@ -118,7 +118,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
               {byClient.map((g) => (
                 <tr key={g.key}>
                   <Td>
-                    <Link href={`/clients/${g.key}`} className="text-gold hover:underline">
+                    <Link href={`/clients/${g.key}`} className="text-clay hover:underline">
                       {g.label}
                     </Link>
                   </Td>
@@ -149,9 +149,9 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
         <Card title="Last 12 months">
           <Table head={["Month", "Events", "Booked value", "Cash received"]}>
             {trend.map((t) => (
-              <tr key={t.month} className={t.month === month ? "bg-gold/10" : ""}>
+              <tr key={t.month} className={t.month === month ? "bg-clay/10" : ""}>
                 <Td>
-                  <Link href={`/reports?month=${t.month}`} className="text-gold hover:underline">
+                  <Link href={`/reports?month=${t.month}`} className="text-clay hover:underline">
                     {monthLabel(t.month)}
                   </Link>
                 </Td>
@@ -173,7 +173,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
               {bookings.map((b) => (
                 <tr key={b.id}>
                   <Td>
-                    <Link href={`/bookings/${b.id}`} className="text-gold hover:underline">
+                    <Link href={`/bookings/${b.id}`} className="text-clay hover:underline">
                       {bookingRef(b.booking_no)}
                     </Link>
                   </Td>

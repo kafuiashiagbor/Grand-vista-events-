@@ -9,30 +9,37 @@ export const metadata: Metadata = { title: "Sign in" };
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const { error } = await searchParams;
   return (
-    <main className="relative flex min-h-screen items-center justify-center px-4 py-12">
-      <Image src="/hero.jpg" alt="" fill priority className="object-cover" />
-      <div className="absolute inset-0 bg-black/75" />
-      <div className="relative w-full max-w-sm">
-        <div className="mb-8 flex flex-col items-center text-center">
-          <Image src="/logo.jpg" alt="Grand Vista Events" width={88} height={88} className="mb-5 rounded-full ring-1 ring-gold/50" />
-          <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-gold">Admin portal</p>
-          <h1 className="mt-2 font-display text-4xl font-medium text-white">Grand Vista Events</h1>
-          <div className="mt-4 h-px w-16 bg-gold/60" />
+    <main className="grid min-h-screen lg:grid-cols-2">
+      <div className="relative hidden lg:block">
+        <Image src="/spaces/outdoor-space.jpg" alt="Grand Vista Events Centre and its lawn" fill priority className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bark/70 via-bark/10 to-transparent" />
+        <div className="absolute bottom-10 left-10 right-10 text-white">
+          <p className="font-display text-4xl font-medium">Where lifetime memories are created</p>
+          <p className="mt-2 text-sm text-white/80">Bookings, inventory and reports for the Grand Vista team.</p>
         </div>
-        <div className="rounded-sm border border-line bg-ink/80 p-6 backdrop-blur">
-          {error === "not-admin" && (
-            <p className="mb-4 rounded-sm bg-red-500/10 px-3 py-2 text-sm text-red-400">
-              That account is not an admin. Sign in with an admin account.
-            </p>
-          )}
-          <ActionForm action={signIn} submitLabel="Sign in">
-            <Field label="Email">
-              <input name="email" type="email" autoComplete="email" required className={inputClass} />
-            </Field>
-            <Field label="Password">
-              <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
-            </Field>
-          </ActionForm>
+      </div>
+      <div className="flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-sm">
+          <div className="mb-8 flex flex-col items-center text-center">
+            <Image src="/logo.jpg" alt="Grand Vista Events" width={80} height={80} className="mb-4 rounded-full shadow-md" />
+            <h1 className="font-display text-4xl font-semibold text-bark">Welcome back</h1>
+            <p className="mt-1 text-sm text-dust">Sign in to the Grand Vista admin</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-panel p-6 shadow-sm">
+            {error === "not-admin" && (
+              <p className="mb-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+                That account is not an admin. Sign in with an admin account.
+              </p>
+            )}
+            <ActionForm action={signIn} submitLabel="Sign in">
+              <Field label="Email">
+                <input name="email" type="email" autoComplete="email" required className={inputClass} />
+              </Field>
+              <Field label="Password">
+                <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
+              </Field>
+            </ActionForm>
+          </div>
         </div>
       </div>
     </main>

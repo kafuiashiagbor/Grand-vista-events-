@@ -38,9 +38,9 @@ export default async function VendorsPage({ searchParams }: PageProps<"/vendors"
         ) : (
           <Table head={["Name", "Service", "Contact", "Phone", "Events"]}>
             {vendors.map((v) => (
-              <tr key={v.id} className="hover:bg-white/5">
+              <tr key={v.id} className="hover:bg-sand-deep/60">
                 <Td>
-                  <Link href={`/vendors/${v.id}`} className="font-medium text-gold hover:underline">
+                  <Link href={`/vendors/${v.id}`} className="font-medium text-clay hover:underline">
                     {v.name}
                   </Link>
                 </Td>

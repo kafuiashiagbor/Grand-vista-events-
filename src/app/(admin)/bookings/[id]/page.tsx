@@ -84,7 +84,7 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
             items={[
               [
                 "Client",
-                <Link key="c" href={`/clients/${b.client_id}`} className="text-gold hover:underline">
+                <Link key="c" href={`/clients/${b.client_id}`} className="text-clay hover:underline">
                   {b.client_name}
                 </Link>,
               ],
@@ -95,7 +95,7 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
               ["Booked on", formatDate(b.created_at)],
             ]}
           />
-          {b.notes && <p className="mt-4 whitespace-pre-wrap rounded-sm bg-white/5 p-3 text-sm text-neutral-200">{b.notes}</p>}
+          {b.notes && <p className="mt-4 whitespace-pre-wrap rounded-xl bg-sand-deep/50 p-3 text-sm text-bark-2">{b.notes}</p>}
         </Card>
 
         <Card title="Money" action={<StatusBadge value={b.payment_status} />}>
@@ -113,11 +113,11 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
                 {payments.data!.map((p) => (
                   <li key={p.id} className="flex items-center justify-between gap-3 py-2 text-sm">
                     <div>
-                      <p className={p.kind === "refund" ? "font-medium text-red-400" : "font-medium text-white"}>
+                      <p className={p.kind === "refund" ? "font-medium text-red-700" : "font-medium text-bark"}>
                         {p.kind === "refund" ? "−" : ""}
-                        {formatMoney(p.amount)} <span className="font-normal text-neutral-400">· {labelize(p.kind)}</span>
+                        {formatMoney(p.amount)} <span className="font-normal text-dust">· {labelize(p.kind)}</span>
                       </p>
-                      <p className="text-xs text-neutral-500">
+                      <p className="text-xs text-dust">
                         {formatDate(p.paid_on)} · {labelize(p.method)}
                         {p.reference ? ` · ${p.reference}` : ""}
                       </p>
@@ -135,7 +135,7 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
             )}
           </div>
           <details className="mt-4">
-            <summary className="cursor-pointer text-sm font-medium text-gold">Record a payment</summary>
+            <summary className="cursor-pointer text-sm font-medium text-clay">Record a payment</summary>
             <ActionForm action={addPaymentAction.bind(null, b.id)} submitLabel="Record payment" className="mt-3 grid gap-3 sm:grid-cols-2">
               <Field label="Amount (GHC)">
                 <input name="amount" inputMode="decimal" required className={inputClass} />
@@ -175,11 +175,11 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
               {vendorRows.data!.map((v) => (
                 <li key={v.vendor_id} className="flex items-center justify-between gap-3 py-2 text-sm">
                   <div>
-                    <Link href={`/vendors/${v.vendor_id}`} className="font-medium text-gold hover:underline">
+                    <Link href={`/vendors/${v.vendor_id}`} className="font-medium text-clay hover:underline">
                       {v.vendors.name}
                     </Link>
-                    <span className="text-neutral-400"> · {v.role ?? v.vendors.service}</span>
-                    {v.fee != null && <span className="text-neutral-400"> · {formatMoney(v.fee)}</span>}
+                    <span className="text-dust"> · {v.role ?? v.vendors.service}</span>
+                    {v.fee != null && <span className="text-dust"> · {formatMoney(v.fee)}</span>}
                   </div>
                   <ActionForm action={removeBookingVendorAction.bind(null, b.id, v.vendor_id)} submitLabel="Remove" className="inline" danger />
                 </li>
@@ -187,10 +187,10 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
             </ul>
           )}
           <details className="mt-4">
-            <summary className="cursor-pointer text-sm font-medium text-gold">Add a vendor</summary>
+            <summary className="cursor-pointer text-sm font-medium text-clay">Add a vendor</summary>
             {vendors.length === 0 ? (
-              <p className="mt-2 text-sm text-neutral-400">
-                Add vendors to the <Link href="/vendors/new" className="text-gold underline">vendor directory</Link> first.
+              <p className="mt-2 text-sm text-dust">
+                Add vendors to the <Link href="/vendors/new" className="text-clay underline">vendor directory</Link> first.
               </p>
             ) : (
               <ActionForm action={addBookingVendorAction.bind(null, b.id)} submitLabel="Add vendor" className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -230,7 +230,7 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
             </ul>
           )}
           <details className="mt-4">
-            <summary className="cursor-pointer text-sm font-medium text-gold">Set aside items</summary>
+            <summary className="cursor-pointer text-sm font-medium text-clay">Set aside items</summary>
             <ActionForm action={setBookingItemAction.bind(null, b.id)} submitLabel="Save" className="mt-3 grid gap-3 sm:grid-cols-2">
               <Field label="Item">
                 <select name="item_id" required className={inputClass}>
@@ -255,7 +255,7 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
             <ul className="divide-y divide-line">
               {incidents.data!.map((i) => (
                 <li key={i.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                  <Link href={`/incidents/${i.id}`} className="text-gold hover:underline">
+                  <Link href={`/incidents/${i.id}`} className="text-clay hover:underline">
                     {i.title}
                   </Link>
                   <span className="flex gap-1">
@@ -269,7 +269,7 @@ export default async function BookingPage({ params }: PageProps<"/bookings/[id]"
         </Card>
 
         <Card title="Google Calendar">
-          <p className="mb-3 text-sm text-neutral-300">
+          <p className="mb-3 text-sm text-bark-3">
             {!calendarConfigured()
               ? "Not set up yet. Bookings will appear in Google Calendar once the keys are added (see README)."
               : b.status === "cancelled"

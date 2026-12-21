@@ -54,12 +54,12 @@ export default async function InventoryPage() {
                 {items.map((i) => {
                   const nextUse = upcoming.find((a) => a.item_id === i.id);
                   return (
-                    <div key={i.id} className="rounded-sm border border-line p-4">
-                      <p className="text-sm text-neutral-400">{i.name}</p>
-                      <p className="font-display text-3xl font-semibold text-white">
-                        {i.total_quantity} <span className="text-sm font-normal text-neutral-400">{i.unit}</span>
+                    <div key={i.id} className="rounded-xl border border-line p-4">
+                      <p className="text-sm text-dust">{i.name}</p>
+                      <p className="font-display text-3xl font-semibold text-bark">
+                        {i.total_quantity} <span className="text-sm font-normal text-dust">{i.unit}</span>
                       </p>
-                      <p className="mt-1 text-xs text-neutral-400">
+                      <p className="mt-1 text-xs text-dust">
                         {nextUse
                           ? `Next use: ${nextUse.quantity} on ${formatDate(nextUse.bookings.starts_at)}`
                           : "Not set aside for anything soon"}
@@ -80,7 +80,7 @@ export default async function InventoryPage() {
                   <tr key={`${a.bookings.id}-${a.item_id}`}>
                     <Td>{formatDateTime(a.bookings.starts_at)}</Td>
                     <Td>
-                      <Link href={`/bookings/${a.bookings.id}`} className="text-gold hover:underline">
+                      <Link href={`/bookings/${a.bookings.id}`} className="text-clay hover:underline">
                         {bookingRef(a.bookings.booking_no)}
                       </Link>
                     </Td>
@@ -102,7 +102,7 @@ export default async function InventoryPage() {
                   <tr key={a.id}>
                     <Td>{formatDate(a.created_at)}</Td>
                     <Td>{a.inventory_items.name}</Td>
-                    <Td className={a.change < 0 ? "text-red-400" : "text-emerald-400"}>
+                    <Td className={a.change < 0 ? "text-red-700" : "text-emerald-700"}>
                       {a.change > 0 ? "+" : ""}
                       {a.change}
                     </Td>

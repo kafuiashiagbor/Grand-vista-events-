@@ -38,9 +38,9 @@ export default async function ClientsPage({ searchParams }: PageProps<"/clients"
         ) : (
           <Table head={["Name", "Phone", "Organisation", "Bookings", "Added"]}>
             {clients.map((c) => (
-              <tr key={c.id} className="hover:bg-white/5">
+              <tr key={c.id} className="hover:bg-sand-deep/60">
                 <Td>
-                  <Link href={`/clients/${c.id}`} className="font-medium text-gold hover:underline">
+                  <Link href={`/clients/${c.id}`} className="font-medium text-clay hover:underline">
                     {c.full_name}
                   </Link>
                 </Td>

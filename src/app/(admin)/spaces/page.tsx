@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/action-form";
+import { SpacePhoto } from "@/components/space-photo";
 import { Card, Field, PageHeader, inputClass } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import type { Space } from "@/lib/types";
@@ -16,7 +17,9 @@ export default async function SpacesPage() {
       <PageHeader title="Spaces and prices" subtitle="The listed price is used when a booking's total is left blank." />
       <div className="grid gap-6 md:grid-cols-2">
         {(spaces ?? []).map((s) => (
-          <Card key={s.id} title={s.name}>
+          <Card key={s.id}>
+            <SpacePhoto name={s.name} className="-mx-5 -mt-5 mb-4 aspect-[16/7] rounded-t-2xl sm:-mx-6 sm:-mt-6" sizes="(min-width: 768px) 600px, 100vw" />
+            <h2 className="mb-3 font-display text-2xl font-semibold text-bark">{s.name}</h2>
             <ActionForm action={updateSpaceAction.bind(null, s.id)} className="grid gap-3 sm:grid-cols-2">
               <Field label="Name" className="sm:col-span-2">
                 <input name="name" required defaultValue={s.name} className={inputClass} />
@@ -31,7 +34,7 @@ export default async function SpacesPage() {
                 <input name="notes" defaultValue={s.notes ?? ""} className={inputClass} />
               </Field>
               <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                <input type="checkbox" name="is_active" defaultChecked={s.is_active} className="h-4 w-4 accent-gold" />
+                <input type="checkbox" name="is_active" defaultChecked={s.is_active} className="h-4 w-4 accent-clay" />
                 Can be booked
               </label>
             </ActionForm>

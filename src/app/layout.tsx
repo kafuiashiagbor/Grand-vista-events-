@@ -21,13 +21,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#f5efe4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GH" className={`${jost.variable} ${cormorant.variable} h-full antialiased`}>
-      <body className="min-h-full bg-ink text-neutral-200">{children}</body>
+      <body className="min-h-full bg-sand text-bark">{children}</body>
     </html>
   );
 }
