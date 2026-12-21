@@ -93,9 +93,9 @@ export function BookingForm({
           {spaces.map((s) => (
             <label
               key={s.id}
-              className="group cursor-pointer overflow-hidden rounded-2xl border-2 border-line bg-panel transition has-[:checked]:border-clay has-[:checked]:shadow-md"
+              className="group cursor-pointer overflow-hidden rounded-t-[64px] rounded-b-2xl border-2 border-line bg-panel p-1.5 transition hover:-translate-y-0.5 has-[:checked]:border-clay has-[:checked]:shadow-md"
             >
-              <SpacePhoto name={s.name} className="aspect-[16/10]" sizes="(min-width: 1024px) 300px, 50vw" />
+              <SpacePhoto name={s.name} className="aspect-[16/10] rounded-t-[58px] rounded-b-xl" sizes="(min-width: 1024px) 300px, 50vw" />
               <span className="flex items-center gap-2 px-3 py-2.5">
                 <input
                   type="checkbox"

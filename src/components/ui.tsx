@@ -18,6 +18,7 @@ export function PageHeader({
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 className="font-display text-3xl font-medium text-bark sm:text-4xl">{title}</h1>
+        <Swoosh className="mt-1 h-3 w-28" />
         {subtitle && <p className="mt-1 text-sm text-dust">{subtitle}</p>}
       </div>
       {action}
@@ -39,7 +40,7 @@ export function ButtonLink({
       ? "bg-clay text-white hover:bg-clay-dark"
       : "border border-line-strong bg-panel text-bark-2 hover:bg-sand-deep";
   return (
-    <Link href={href} className={`inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium shadow-sm transition-colors ${cls}`}>
+    <Link href={href} data-magnetic={variant === "primary" ? "" : undefined} className={`inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium shadow-sm transition-colors ${cls}`}>
       {children}
     </Link>
   );
@@ -47,10 +48,15 @@ export function ButtonLink({
 
 export function Card({ title, children, action }: { title?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-line bg-panel p-5 shadow-[0_1px_2px_rgba(58,42,29,0.06)] sm:p-6">
+    <section data-reveal className="rounded-2xl border border-line bg-panel p-5 shadow-[0_1px_2px_rgba(58,42,29,0.06)] sm:p-6">
       {(title || action) && (
         <div className="mb-3 flex items-center justify-between gap-2">
-          {title && <h2 className="font-display text-xl font-medium text-bark">{title}</h2>}
+          {title && (
+            <h2 className="flex items-center gap-2 font-display text-xl font-medium text-bark">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-clay" />
+              {title}
+            </h2>
+          )}
           {action}
         </div>
       )}
@@ -144,7 +150,8 @@ export function Td({ children, className = "" }: { children?: ReactNode; classNa
 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line bg-panel p-4 shadow-[0_1px_2px_rgba(58,42,29,0.06)]">
+    <div data-reveal className="relative overflow-hidden rounded-2xl border border-line bg-panel p-4 shadow-[0_1px_2px_rgba(58,42,29,0.06)]">
+      <span aria-hidden className="absolute -right-6 -top-6 h-16 w-16 rounded-full border-[6px] border-ochre/25" />
       <p className="text-sm text-dust">{label}</p>
       <p className="mt-1 font-display text-2xl font-semibold text-bark sm:text-3xl">{value}</p>
       {hint && <p className="mt-1 text-xs text-dust">{hint}</p>}
@@ -162,5 +169,18 @@ export function DetailList({ items }: { items: [string, ReactNode][] }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * The swoosh: the curved stroke from the Grand Vista logo and the hall rug.
+ * It is the app's repeating motif (under page titles, on the carousel and the
+ * sign-in page), so the pages rhyme visually.
+ */
+export function Swoosh({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 12" fill="none" aria-hidden className={`gv-swoosh ${className}`}>
+      <path d="M2 9 C 30 1, 60 1, 118 6" stroke="var(--color-clay)" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
   );
 }

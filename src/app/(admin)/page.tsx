@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Card, Empty, PageHeader, Stat, StatusBadge } from "@/components/ui";
+import { Card, Swoosh, Empty, PageHeader, Stat, StatusBadge } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
-import { bookingRef, currentMonth, formatDateTime, formatMoney, formatTime } from "@/lib/format";
+import { bookingRef, currentMonth, formatDate, formatDateTime, formatMoney, formatTime } from "@/lib/format";
 import { bookingsInMonth } from "@/lib/reports";
+import { SpaceCylinder } from "@/components/space-cylinder";
 import { SpacePhoto } from "@/components/space-photo";
+import { spacePhoto } from "@/lib/space-images";
 import type { BookingOverview, Incident, Space } from "@/lib/types";
 
 type SpaceUse = {
@@ -69,6 +71,27 @@ export default async function Dashboard() {
         subtitle="What's coming up at Grand Vista."
       />
 
+      <section data-reveal className="mb-8 overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-sand-deep/70 to-panel px-4 pb-6 pt-6 sm:px-8">
+        <div className="mb-2 text-center">
+          <h2 className="font-display text-2xl font-semibold text-bark sm:text-3xl">What would you like to book?</h2>
+          <Swoosh className="mx-auto mt-1 h-3 w-32" />
+          <p className="mt-1 text-sm text-dust">Spin through the spaces and tap Book to start.</p>
+        </div>
+        <SpaceCylinder
+          spaces={(spaces.data ?? []).map((s) => {
+            const { today, next } = spaceStatus(s.id);
+            return {
+              id: s.id,
+              name: s.name,
+              photo: spacePhoto(s.name),
+              price: s.base_price != null ? formatMoney(s.base_price) : "Price not set yet",
+              bookedToday: Boolean(today),
+              note: next ? `Next: ${formatDate(next.bookings.starts_at)}` : "Nothing booked ahead",
+            };
+          })}
+        />
+      </section>
+
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Events this month" value={active.length} />
         <Stat label="Booked value this month" value={formatMoney(value)} />
@@ -78,7 +101,10 @@ export default async function Dashboard() {
 
       <section className="mb-6">
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="font-display text-2xl font-semibold text-bark">Spaces today</h2>
+          <h2 className="flex items-center gap-2 font-display text-2xl font-semibold text-bark">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-clay" />
+            Spaces today
+          </h2>
           <Link href="/spaces" className="text-sm text-clay hover:underline">
             Prices and details
           </Link>
@@ -87,8 +113,8 @@ export default async function Dashboard() {
           {(spaces.data ?? []).map((s) => {
             const { today, next } = spaceStatus(s.id);
             return (
-              <div key={s.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_1px_2px_rgba(58,42,29,0.06)]">
-                <SpacePhoto name={s.name} className="aspect-[16/10]" sizes="(min-width: 1280px) 240px, 50vw" />
+              <div key={s.id} data-reveal className="flex flex-col overflow-hidden rounded-t-[64px] rounded-b-2xl border border-line bg-panel p-1.5 shadow-[0_1px_2px_rgba(58,42,29,0.06)]">
+                <SpacePhoto name={s.name} className="aspect-[16/10] rounded-t-[58px] rounded-b-xl" sizes="(min-width: 1280px) 240px, 50vw" />
                 <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-bark sm:text-base">{s.name}</p>
