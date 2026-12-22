@@ -45,7 +45,7 @@ export function Nav({ signOut, email }: { signOut: () => Promise<void>; email: s
           ))}
         </nav>
         <div className="hidden items-center gap-3 xl:flex">
-          <Link href="/bookings/new" className="rounded-full bg-clay px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-clay-dark">
+          <Link href="/bookings/new" data-magnetic="" className="rounded-full bg-clay px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-clay-dark">
             + Booking
           </Link>
           <form action={signOut}>
